@@ -39,7 +39,7 @@ Other types of transactions are explained below:
 * Private Sale—background checks requested by an officially-licensed FFL on prospective firearm transferees attempting to possess a firearm from a private party seller who is not an officially-licensed FFL.
 * Return to Seller-Private Sale—background checks requested by an officially-licensed FFL on prospective firearm transferees attempting to possess a firearm from a private party seller who is not an officially-licensed FFL
 
-Similar to the population table, this dataset comes in CSV form, and can be transferred into the database schema via the import wizard, from where it will be cleaned up, split and distributed into the various tables. 
+Similar to the population table, this dataset comes in CSV form, and can be transferred into the database schema via the import wizard, from here I will add the primary key *stat_id* column and then use this to select certain attributes to insert into their respective, specialized tables
 
 ### Shootings
 
@@ -52,4 +52,4 @@ Some important things to note throughout this data is:
 
 * Mental Health data is split over two tables. There is a 'mental_health' table, which contains whether the perp(s) had mental health concerns reported prior to the incident--this data exists for all cases. And then there is a 'mental_health_details' table, which contains extended details about the perp(s) mental health. This extended data is not available for all cases, which is why it is split into a separate table and connected to the mental health table via *case_id* and a boolean in the 'mental_health' table denoting whether it exists or not.
 
-This dataset comes in CSV form, and can be transferred into the database schema via the import wizard, from where it will be cleaned up, split and distributed into the various tables. 
+This dataset comes in CSV form, and can be transferred into the database schema via the import wizard, from here I will add the primary key *case_id* column and then use this to select certain attributes to insert into their respective, specialized tables. 
