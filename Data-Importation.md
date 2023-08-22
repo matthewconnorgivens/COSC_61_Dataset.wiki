@@ -3,6 +3,12 @@
 ## Schema contstruction
 Database schema was forward-engineered via an SQL Script which can be found as a file in the code tab.
 
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/0ead1a48-d828-460a-8a8e-18c106402f7a)
+_Schema Data_
+
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/9c5fc93a-520d-4f21-94a9-00c64e8026de)
+_The created tables_
+
 ## Dataset Importation
 
 ### Population
