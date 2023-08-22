@@ -99,5 +99,96 @@ LINES TERMINATED BY '\r\n'
 IGNORE 1 LINES;
 ```
 
+After this, a primary key id was added to the table to help data decomposition:
+
+```
+ALTER TABLE shootings_uncleaned
+ADD helper_id INT AUTO_INCREMENT PRIMARY KEY;
+```
+
+Then, the main table which will contain the *case_id* which will be used to connect the rest of the tables for the shootings data is created via an INSERT INTO statement:
+
+```
+INSERT INTO shooting (case_id, case_name)
+SELECT helper_id, CaseName
+FROM shootings_uncleaned;
+```
+
+Next, the rest of the simple tables(Victims, Summary, Weapon_details, Perpetrator, and Situational attributes) were created with similar INSERT INTO statements that joined data from the uncleaned table with the ID from the main shootings table, the statement used for *Victims* is shown below:
+
+```
+INSERT INTO victims (case_id, fatalaties, injured, total_victims)
+SELECT case_id, Fatalities, Injured, TotalVictims
+FROM shootings_uncleaned
+	JOIN shooting
+		ON case_id = helper_id;
+```
+
+The Situational attributes table had a branch table called *shooting_long_lat* that contained longitude and latitude data values for the cases If they were provided. To create this table, all the long/lat values were added to the table and then the tuples were removed if the longitude was equal to 0, leaving only cases with long/lat values:
+
+```
+INSERT INTO shooting_long_lat (`case_id`, `longitude`, `latitude`)
+SELECT `case_id`, `Longitude`, `Latitude`
+FROM shootings_uncleaned
+	JOIN shooting
+		ON case_id = helper_id;
+        
+-- remove tuples where the longitude and latitude are unknown
+DELETE FROM shooting_long_lat
+WHERE longitude = 0;
+```
+
+The mental health tables required extra work beyond just importing the data. The *mental_health* table was filled with a attribute denoting if there were prior signs of mental illness and another denoting if there are additional details that are contained in the mental health details table. To achieve this, first data was filled into both tables, with yes being the initial default for additional details, then tuples that had details equal to "Unclear" were removed from *mental_health_details*. Then, if a case_id did not appear in *mental_health_details*, the additional details variable was changed to no. The commands that were used:
+
+```
+-- fill mental health table        
+INSERT INTO mental_health (`case_id`, `prior_signs_reported`, `has_details`)
+SELECT `case_id`, PriorMentalHealthIssues, 'yes'
+FROM shootings_uncleaned
+	JOIN shooting
+		ON case_id = helper_id;      
+
+-- fill mental health details table
+INSERT INTO mental_health_details (`case_id`, `mental_health_detailscol`)
+SELECT `case_id`, MentalHealthDetails
+FROM shootings_uncleaned
+	JOIN shooting
+		ON case_id = helper_id; 
+
+-- clear tuples from mental health details that don't have any details
+DELETE FROM mental_health_details
+WHERE mental_health_detailscol = 'Unclear';
+
+-- update mental_health table to show whether or not a case has mental health details avaliable
+UPDATE mental_health
+SET `has_details` = 'no'
+WHERE `has_details` = 'yes'
+AND case_id NOT IN (SELECT case_id FROM mental_health_details);
+```
+
+For the Perpetrator table, the information was filled in, with *shooter_number* defaulted to 1 because there was only one case with a second shooter, therefore it would be manually added into the perpetrator table via value editor. Then, the data from the uncleaned table was joined with the *case_id* and *shooter_number* to fill out the perpetrator details table, and the second shooter's details were added manually via value editor. The code is as follows:
+
+```
+-- fill perpetrator table        
+INSERT INTO perpetrator (`case_id`, `shooter_number`)
+SELECT `case_id`, 1
+FROM shootings_uncleaned
+	JOIN shooting
+		ON case_id = helper_id; 
+        
+-- fill perpetrator table        
+INSERT INTO perpetrator_details (`case_id`, `shooter_number`, `race`, `gender`)
+SELECT `case_id`, shooter_number, SuspectRace, SuspectGender
+FROM shootings_uncleaned
+	JOIN perpetrator
+		ON case_id = helper_id; 
+```
+
+After all of the data was added, the uncleaned data table was dropped:
+
+```
+DROP TABLE shootings_uncleaned;
+```
+
 
 
