@@ -9,3 +9,8 @@ To add functionality to my SQL database, I chose to use PHP as my web scripting 
 _A screenshot of XAMPP running Apache and MySQL_
 
 An important thing to note is that due to the fact I already have MySQL Workbench running a server locally in the port _3306_, I set the MySQL server that comes integrated with XAMPP in the port _3307_. A detailed explanation on how to do this can be found [here](https://youtu.be/gxYpitQmais?si=ztsWimadZ_dFsOkS).
+
+Choosing to use the XAMPP SQL server has a big drawback, I will have to transfer all of the data from the local server on port 3306 into the XAMPP server on 3307, this will be detailed in Part 3: Data Transfer.
+
+## Part 2: Map Setup
+
