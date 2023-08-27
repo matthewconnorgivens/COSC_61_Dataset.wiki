@@ -27,4 +27,6 @@ This code will not connect and will give an error statement, the port must be sp
 $mysqli = new mysqli($host, $user, $pass, $db, 3307) or die($mysqli->error);
 ```
 After this, the PHP script can execute the webpage and show the coordinate values we created in the database on the map:
+
 ![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/ec2b3744-8f4a-4547-8d84-46c87d1b6b98)
+_The map showing the path between NYC and Hanover, NH_
