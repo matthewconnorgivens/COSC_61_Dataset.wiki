@@ -33,6 +33,8 @@ _The map showing the path between NYC and Hanover, NH_
 
 ## Part 3: Data Transfer
 
+For ease of data usage, a new table was created which contains all of the attributes we will be using. The table can be created with the enahncement_table_script.sql in the repository code
+
 ## Part 4: PHP Script Writing
 
 
