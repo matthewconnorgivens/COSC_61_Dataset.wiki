@@ -110,7 +110,7 @@ A set of instructions for interacting with the map markers is described in HTML.
 
 The full file is comprehensively commented for ease of understanding and can be found in the repository code under _index.php_.
 
-There were a lot of hiccups and issues when writing the code, I will document some of the main issues and how I overcame them
+There were a lot of hiccups and issues when writing the code, I will document three significant issues and how I solved them
 
 ### LatLng Dynamic Object Creation 
 
@@ -153,7 +153,15 @@ marker.addListener("click", () => {
 });
 ```
 
-This listener will run the function _do_something_ when the marker is clicked. Once it was implemented, every marker was clicked and every marker ran the function. However, in place of the do something, I had the map zoom in on the marker that was clicked, however, no matter which marker was clicked, the map would zoom in on the same marker only. I suspected it would be the last marker and I checked the database and confirmed my thoughts. This issue occurred because every marker had the same name and only the most recent would have its information stored as the variable _marker_
+This listener will run the function _do_something_ when the marker is clicked. Once it was implemented, every marker was clicked and every marker ran the function. However, in place of the do something, I had the map zoom in on the marker that was clicked, however, no matter which marker was clicked, the map would zoom in on the same marker only. I suspected it would be the last marker and I checked the database and confirmed my thoughts. This issue occurred because every marker had the same name and only the most recent would have its information stored as the variable _marker_.
+
+To fix this, I looked into using the _case_name_ value gotten from SQL, however, variable data being used as a variable name was too confusing to implement and not optimal. Instead, I stored each marker in an array, to allow for easy retrieval. This solution required very little code and was very simple, all that needed to be done was to declare and array and push each marker to it during every for-loop iteration.  
+
+### Click/Double-Click interference
+
+After I implemented the click and double click listeners and got their functions working, I tested it and found that while it worked as intended, the interactions were not smooth because, during a double click, a single click was also registered, leading to choppy movement. I went online and found a solution to this using booleans and the timeout() feature. 
+
+The solution 
 
 
 
