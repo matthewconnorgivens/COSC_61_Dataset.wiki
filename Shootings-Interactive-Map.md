@@ -161,7 +161,29 @@ To fix this, I looked into using the _case_name_ value gotten from SQL, however,
 
 After I implemented the click and double click listeners and got their functions working, I tested it and found that while it worked as intended, the interactions were not smooth because, during a double click, a single click was also registered, leading to choppy movement. I went online and found a solution to this using booleans and the timeout() feature. 
 
-The solution 
+When the single click listener was called, a timeout would start, and if the double click was also called a boolean would be set to true. Then the timeout would be cleared and check the boolean, if it is true it would not run anything. At the end of the double click function, the boolean is set back to true. The full code is below:
+
+```javascript
+        var doubleClicked;
+	var update_timeout = null;
+	marker_array[index].addListener("click", () => {
+	update_timeout = setTimeout(function () {
+	    if (!doubleClicked) {
+               Do_something();
+	     }
+           }, 400);
+        });
+
+	marker_array[index].addListener("dblclick", () => {
+						
+		clearTimeout(update_timeout);
+		doubleClicked = true;
+		
+                Do_something();
+	
+		doubleClicked = false;
+	});
+```
 
 
 
