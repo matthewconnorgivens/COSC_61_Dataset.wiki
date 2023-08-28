@@ -33,7 +33,19 @@ _The map showing the path between NYC and Hanover, NH_
 
 ## Part 3: Data Transfer
 
-For ease of data usage, a new table was created which contains all of the attributes we will be using. The table can be created with the enahncement_table_script.sql in the repository code
+For ease of data usage, a new table was created which contains all of the attributes we will be using. The table can be created with the enahncement_table_script.sql in the repository code.
+
+Next, the database must be transported to a _.sql_ file. The Screenshot below details the export configuration settings used:
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/21c725b3-d806-4bae-b637-99f6a452ced8)
+_MySQL Database export page_
+
+This spits out a .SQL file containing all the information needed to recreate the database on our PHPmyAdmin Server. To do this, we just need to go to the import page and select our file as shown below:
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/65212aeb-c1e9-4407-9096-c987b43f2908)
+_the PHPmyAdmin import screen_
+
+After that, we have full access to our shootings_db database. A copy of our .SQL file can be found in the code repository. 
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/13809c26-ad35-4623-a3c0-0e1c954aa16f)
+_The shootings database in the PHPmyAdmin server_
 
 ## Part 4: PHP Script Writing
 
