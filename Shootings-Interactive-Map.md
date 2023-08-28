@@ -65,10 +65,51 @@ After confirming my environment worked and could run PHP, SQL, and Javascript by
 
 Because PHP and JavaScript were unfamiliar to me, a considerable amount of time was spent understanding the logic and syntax of the source code and consulting forums on the Google Maps API library. 
 
-The Pseudo code for the script follows
-```
+The Structure of the script is outlined in parts below:
 
-```
+### Database Connection Setup:
+
+Establishes a connection to the database using host, username, password, database name, and port.
+
+### Data Retrieval:
+
+Executes a PHP mysqli query to retrieve shooting incident data (latitude, longitude, case name, and summary) from the SQL database.
+Iterates through the result rows and populates arrays with the results.
+
+### HTML Structure:
+
+Defines overall HTML structure with meta tags, styles, and the script.
+
+### Map Initialization:
+
+Calls a JavaScript function initMap() for initializing the Google Map.
+Specifies map options, including default zoom level and center coordinates.
+
+### Marker Creation and Interaction:
+
+Iterates through the arrays containing latitude, longitude, case name, and summary data.
+For each incident:
+Creates a Google Maps marker with the provided latitude, longitude, and case name.
+Attaches a "click" event listener to the marker to handle zooming and centering the map when clicked.
+Attaches a "double-click" event listener to the marker to show detailed information in an info window when double-clicked.
+
+### Info Window Creation and Content:
+
+The "double-click" event listener creates an info window when a marker is double-clicked.
+The content of the info window is generated dynamically using the case name and summary of the incident.
+The info window is anchored to the marker and displayed on the map.
+
+### Google Maps API Loading:
+
+A script tag loads the Google Maps API with a provided API key and specifies initMap as the callback function.
+The API loads asynchronously and initializes the map when it's ready.
+
+### Instructions for Use:
+
+A set of instructions for interacting with the map markers is described in HTML.
+
+The full file is comprehensively commented for ease of understanding and can be found in the repository code under _index.php___
+
 
 
 
