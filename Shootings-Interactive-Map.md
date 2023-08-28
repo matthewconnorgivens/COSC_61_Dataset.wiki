@@ -12,6 +12,10 @@ An important thing to note is that due to the fact I already have MySQL Workbenc
 
 Choosing to use the XAMPP SQL server has a big drawback, I will have to transfer all of the data from the local server on port 3306 into the XAMPP server on 3307, this will be detailed in Part 3: Data Transfer.
 
+Issues Encountered: Initially when I tried to set up Xampp, I did not realize it installed its own version of MySQL, which caused a lot of issues and I didn't know how to fix them or what the cause was. After consulting the professor and understanding what was going on, I was able to readjust my approach to the environment set up and opted to set up a new server with Xampp and transfer the data instead. 
+
+Time for this part: 4 Hrs
+
 ## Part 2: Map Setup
 
 To add functionality of the map, I will use a Google Maps API key, which can be accessed for free at low use rates [here](https://developers.google.com/maps/documentation/geocoding). This specific API, the geocoding API allows data in Longitude and Latitude form to be displayed on the map, perfect for how the shootings data is stored. 
@@ -31,6 +35,10 @@ After this, the PHP script can execute the webpage and show the coordinate value
 ![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/ec2b3744-8f4a-4547-8d84-46c87d1b6b98)
 _The map showing the path between NYC and Hanover, NH_
 
+Issues Encountered: For this part of the process, I only had one really big issue and that was with the mentioned new _mysqli()_ bug which I fixed by adding a port number in the parameters, however, this solution took a while to find
+
+Time for this part: 2.5 Hrs
+
 ## Part 3: Data Transfer
 
 For ease of data usage, a new table was created which contains all of the attributes we will be using. The table can be created with the enahncement_table_script.sql in the repository code.
@@ -47,7 +55,20 @@ After that, we have full access to our shootings_db database. A copy of our .SQL
 ![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/13809c26-ad35-4623-a3c0-0e1c954aa16f)
 _The shootings database in the PHPmyAdmin server_
 
-## Part 4: PHP Script Writing
+Issues Encountered: This part was by far the most smooth, a minor issue was because of the options for data transfer, I had to do some research figuring out which are necessary or not. 
+
+Time for this part: 30 minutes
+
+## Part 4: Script Writing
+
+After confirming my environment worked and could run PHP, SQL, and Javascript by using the source code found in the aforementioned tutorial, I was able to start working on the script that would show the data. The goal was to have markers placed on the map at the Lat/Long values where the shootings happened and details about the shootings would pop up if the user double clicked on the marker. 
+
+Because PHP and JavaScript were unfamiliar to me, a considerable amount of time was spent understanding the logic and syntax of the source code and consulting forums on the Google Maps API library. 
+
+The Pseudo code for the script follows
+```
+
+```
 
 
 
