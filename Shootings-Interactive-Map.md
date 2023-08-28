@@ -108,7 +108,55 @@ The API loads asynchronously and initializes the map when it's ready.
 
 A set of instructions for interacting with the map markers is described in HTML.
 
-The full file is comprehensively commented for ease of understanding and can be found in the repository code under _index.php___
+The full file is comprehensively commented for ease of understanding and can be found in the repository code under _index.php_.
+
+There were a lot of hiccups and issues when writing the code, I will document some of the main issues and how I overcame them
+
+### LatLng Dynamic Object Creation 
+
+the _latlng_ object is how Google Maps stores latitude and longitude values. In the source code I used, the objects were created using hardcoded list indexes, like this
+
+```javascript
+coordinate = {<?php echo'lat:'. $latitudes[0] .', lng:'. $longitudes[0] ;?>};
+```
+
+Notice the PHP inside to show the spot of the PHP latitude/longitude array to use. The latlng object had to be made in javascript, and the php script would fit inside of the initialization. If I were to do a loop with an incrementing index, I would need to somehow access the javascript variable index inside of the PHP echo call to get something like this:
+
+```javascript
+for i < coordinate_list(
+     coordinate = {<?php echo'lat:'. $latitudes[i] .', lng:'. $longitudes[i] ;?>};
+```
+
+This is unfortunately not possible, so instead, I had to convert the PHP SQL data into javascript objects, like this:
+
+```javascript
+var Latitudes_js =
+	<?php echo json_encode($latitudes); ?>;
+var Longitudes_js =
+	<?php echo json_encode($longitudes); ?>;
+```
+
+This allowed me to use the new indexes of the javascript arrays to loop through and create the coordinates, removing the PHP from the equation:
+
+```javascript
+for (let index = 0; index < Latitudes_js.length; index++) {
+	const myLatLng = { lat: parseFloat(Latitudes_js[index]), lng: parseFloat(Longitudes_js[index]) };
+```
+
+### Dynamic Name Creation
+
+To add the event listeners to allow for user-marker interaction, I needed to add an event listener onto each individual marker, which I learned how to do via the google maps API library. Here's an example:
+
+```javascript
+marker.addListener("click", () => {
+     Do_something()
+});
+```
+
+This listener will run the function _do_something_ when the marker is clicked. Once it was implemented, every marker was clicked and every marker ran the function. However, in place of the do something, I had the map zoom in on the marker that was clicked, however, no matter which marker was clicked, the map would zoom in on the same marker only. I suspected it would be the last marker and I checked the database and confirmed my thoughts. This issue occurred because every marker had the same name and only the most recent would have its information stored as the variable _marker_
+
+
+
 
 
 
