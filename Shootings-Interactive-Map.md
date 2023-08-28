@@ -30,3 +30,25 @@ After this, the PHP script can execute the webpage and show the coordinate value
 
 ![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/ec2b3744-8f4a-4547-8d84-46c87d1b6b98)
 _The map showing the path between NYC and Hanover, NH_
+
+## Part 3: Data Transfer
+
+## Part 4: PHP Script Writing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
