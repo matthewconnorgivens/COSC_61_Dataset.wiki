@@ -21,4 +21,10 @@ With the labeling, one can roughly estimate conclusions of what states shootings
 
 * We can see there are a few states in the Midwest where no shootings appear
 * We can see that there are a few cities that have a very high amount of shootings clustered around them, like Chicago, Seattle, San Francisco, and LA. 
-   * one can gather that this is correlated and probably causal with the population of the cities, similar to the high incidence of shootings on the coast and the lack of shootings in the midwest
+   * one can gather that this is correlated and probably causal with the population of the cities, similar to the high incidence of shootings on the coast and the lack of shootings in the Midwest
+
+Additionally, we are able to zoom in with the Google Maps Window, allowing us to experience the exact location the incident occurred. This can help someone understand the environment, and material surroundings of the incident. Here is a screenshot of the Walter Rossler Company Massacre with the info window showing the details of the incident:
+
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/00dd577a-a157-4478-8679-39587dc761b1)
+
+In this case, we can see the shooter worked with metal and was angry at the company. In the image where the marker is, we can see a massive complex of power stations and energy centers, one of which was probably where the perpetrator work
