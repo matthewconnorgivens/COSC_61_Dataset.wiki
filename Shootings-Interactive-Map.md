@@ -185,6 +185,20 @@ When the single click listener was called, a timeout would start, and if the dou
 	});
 ```
 
+Time for this part: 8 hrs
+
+## Pictures of Working Product
+
+In addition to the video in the README, here are some pictures of the working map:
+
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/3710c152-29bf-4969-bea2-dbfaa861c6db)
+
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/ef531421-552f-43e5-b041-b45b8176e8d4)
+
+![image](https://github.com/matthewconnorgivens/COSC_61_Dataset/assets/121989218/4c6cd37c-48c5-4335-b83e-6b02dec18425)
+
+
+
 
 
 
