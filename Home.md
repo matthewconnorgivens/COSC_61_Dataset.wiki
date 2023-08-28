@@ -1,5 +1,3 @@
-:toc:
-
 # Welcome to the COSC_61_Dataset wiki! I will be analyzing a BuzzFeed News Dataset "[2017-11-gun-sales-estimates](https://github.com/BuzzFeedNews/2017-11-gun-sales-estimates)"
 
 ## This dataset is a compilation of three tables: 
